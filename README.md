@@ -13,9 +13,9 @@ A cinema ticket booking website. Visitors pick seats, pay online and get tickets
 
 ## Watch the demo
 
-[![Cinema System Demo](https://img.youtube.com/vi/yTqxdIm_VAo/maxresdefault.jpg)](https://www.youtube.com/watch?v=yTqxdIm_VAo)
+[![Bas Cinema home page](docs/images/cover.png)](https://www.youtube.com/watch?v=yTqxdIm_VAo)
 
-![Booking demo](docs/images/bookingprocess.gif)
+[Watch the video on YouTube](https://www.youtube.com/watch?v=yTqxdIm_VAo)
 
 ## Features
 

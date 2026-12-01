@@ -29,9 +29,9 @@ What each type of user can do. Back to the [README](../README.md).
 - Special offers: claim a promotion once and get bonus points.
 - Each movie page shows the description, duration, age rating, genres, cast, a trailer link and sessions by date. Tickets for upcoming movies can be booked in advance.
 
-![Home page](images/homepage.gif)
+![Home page](images/homepage.webp)
 
-![Movie page](images/moviepage.gif)
+![Movie page](images/moviepage.webp)
 
 ### Schedule
 
@@ -39,7 +39,7 @@ What each type of user can do. Back to the [README](../README.md).
 - A calendar marks the days that have sessions.
 - Search by movie title. The calendar then shows only the days for that movie.
 
-![Schedule](images/schedulepage.gif)
+![Schedule](images/schedulepage.webp)
 
 ### Booking
 
@@ -52,7 +52,7 @@ What each type of user can do. Back to the [README](../README.md).
 
 Booking closes 30 minutes before the session starts.
 
-![Booking](images/bookingprocess.gif)
+![Booking](images/bookingprocess.webp)
 
 ### Refunds
 
@@ -71,7 +71,7 @@ You can return a ticket from **My Tickets**. Before you confirm, you see how muc
 
 The same rules are shown on the `/refund-policy` page.
 
-![Refund](images/refund.gif)
+![My tickets, QR code and refund dialog](images/tickets.webp)
 
 ### My account
 
@@ -80,17 +80,23 @@ The same rules are shown on the `/refund-policy` page.
 - **My Bonus:** balance, limits and the full history.
 - **Security:** change the password or email. A new email must be confirmed with a link. Changing or resetting the password cancels a pending email change.
 
-![My account](images/myaccountpage.gif)
+![My account](images/myaccount.webp)
 
 ---
 
 ## For staff
+
+The admin panel has a section for each task: movies, schedule, halls, users, bookings, refunds, bonus rules, promotions, ticket types and the audit log.
+
+![Admin panel](images/adminpanel.webp)
 
 ### Cashier
 
 - Scanning the QR code on a ticket opens its page with all the details.
 - The **Validate Ticket** button marks the ticket as used.
 - A ticket is accepted from 1 hour before the session starts until 2 hours after the start. It cannot be used twice, and it is rejected while its refund is being processed.
+
+![Cashier ticket page](images/cashier.png)
 
 ### Movies, genres and people
 
