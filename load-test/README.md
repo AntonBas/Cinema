@@ -9,6 +9,8 @@ Pass criteria (k6 thresholds):
 - `hold_error == 0` — every loser gets a clean `409`, no `5xx`
 - `hold_duration p(95) < 1000ms` — the latency reflects worst-case lock contention (200 users waiting for the same row lock) on a local machine, not normal request speed
 
+The first run right after the backend starts can miss the latency threshold while Java is still warming up. In that case run `cleanup.sql` and `seed-users.sql`, then run the test again.
+
 Then `verify.sql` checks the database directly: no seat has more than one active reservation.
 
 ## Run
