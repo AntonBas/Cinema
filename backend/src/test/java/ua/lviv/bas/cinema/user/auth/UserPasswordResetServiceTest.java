@@ -184,10 +184,10 @@ public class UserPasswordResetServiceTest {
         user.setEmailVerified(true);
         int originalTokenVersion = user.getTokenVersion();
 
-        EmailToken resetToken = EmailToken.builder().token(token).type(TokenType.PASSWORD_RESET)
+        EmailToken resetToken = EmailToken.builder().tokenHash(token).type(TokenType.PASSWORD_RESET)
                 .expiresAt(Instant.now().plus(Duration.ofHours(1))).user(user).confirmed(false).build();
 
-        when(tokenRepository.findByToken(token)).thenReturn(Optional.of(resetToken));
+        when(tokenRepository.findByTokenHash(EmailToken.hash(token))).thenReturn(Optional.of(resetToken));
         when(passwordEncoder.matches(newPassword, "oldEncodedPassword")).thenReturn(false);
         when(passwordEncoder.encode(newPassword)).thenReturn(encodedPassword);
         when(userRepository.save(any())).thenReturn(user);
@@ -195,11 +195,12 @@ public class UserPasswordResetServiceTest {
 
         userPasswordResetService.reset(token, newPassword);
 
-        verify(tokenRepository).findByToken(token);
+        verify(tokenRepository).findByTokenHash(EmailToken.hash(token));
         verify(passwordEncoder).matches(newPassword, "oldEncodedPassword");
         verify(passwordEncoder).encode(newPassword);
         verify(userRepository).save(user);
         verify(tokenRepository).save(resetToken);
+        verify(tokenRepository).deleteByUserAndType(user, TokenType.EMAIL_CHANGE);
         verify(emailService).sendPasswordChangedNotification("test@example.com");
         assertThat(user.getTokenVersion()).isEqualTo(originalTokenVersion + 1);
     }
@@ -209,7 +210,7 @@ public class UserPasswordResetServiceTest {
         String token = "invalid-token";
         String newPassword = "newPassword123";
 
-        when(tokenRepository.findByToken(token)).thenReturn(Optional.empty());
+        when(tokenRepository.findByTokenHash(EmailToken.hash(token))).thenReturn(Optional.empty());
 
         assertThatThrownBy(() -> userPasswordResetService.reset(token, newPassword))
                 .isInstanceOf(InvalidTokenException.class);
@@ -224,10 +225,10 @@ public class UserPasswordResetServiceTest {
         String newPassword = "newPassword123";
 
         User user = new User();
-        EmailToken resetToken = EmailToken.builder().token(token).type(TokenType.VERIFICATION)
+        EmailToken resetToken = EmailToken.builder().tokenHash(token).type(TokenType.VERIFICATION)
                 .expiresAt(Instant.now().plus(Duration.ofHours(1))).user(user).build();
 
-        when(tokenRepository.findByToken(token)).thenReturn(Optional.of(resetToken));
+        when(tokenRepository.findByTokenHash(EmailToken.hash(token))).thenReturn(Optional.of(resetToken));
 
         assertThatThrownBy(() -> userPasswordResetService.reset(token, newPassword))
                 .isInstanceOf(InvalidTokenException.class);
@@ -241,10 +242,10 @@ public class UserPasswordResetServiceTest {
         String newPassword = "newPassword123";
 
         User user = new User();
-        EmailToken resetToken = EmailToken.builder().token(token).type(TokenType.PASSWORD_RESET)
+        EmailToken resetToken = EmailToken.builder().tokenHash(token).type(TokenType.PASSWORD_RESET)
                 .expiresAt(Instant.now().minus(Duration.ofHours(1))).user(user).confirmed(false).build();
 
-        when(tokenRepository.findByToken(token)).thenReturn(Optional.of(resetToken));
+        when(tokenRepository.findByTokenHash(EmailToken.hash(token))).thenReturn(Optional.of(resetToken));
 
         assertThatThrownBy(() -> userPasswordResetService.reset(token, newPassword))
                 .isInstanceOf(TokenExpiredException.class);
@@ -258,10 +259,10 @@ public class UserPasswordResetServiceTest {
         String newPassword = "newPassword123";
 
         User user = new User();
-        EmailToken resetToken = EmailToken.builder().token(token).type(TokenType.PASSWORD_RESET)
+        EmailToken resetToken = EmailToken.builder().tokenHash(token).type(TokenType.PASSWORD_RESET)
                 .expiresAt(Instant.now().plus(Duration.ofHours(1))).user(user).confirmed(true).build();
 
-        when(tokenRepository.findByToken(token)).thenReturn(Optional.of(resetToken));
+        when(tokenRepository.findByTokenHash(EmailToken.hash(token))).thenReturn(Optional.of(resetToken));
 
         assertThatThrownBy(() -> userPasswordResetService.reset(token, newPassword))
                 .isInstanceOf(InvalidTokenException.class);
@@ -272,10 +273,10 @@ public class UserPasswordResetServiceTest {
     @Test
     void validateResetTokenShouldPassForUnusedToken() {
         String token = "valid-token";
-        EmailToken resetToken = EmailToken.builder().token(token).type(TokenType.PASSWORD_RESET)
+        EmailToken resetToken = EmailToken.builder().tokenHash(token).type(TokenType.PASSWORD_RESET)
                 .expiresAt(Instant.now().plus(Duration.ofMinutes(30))).user(new User()).build();
 
-        when(tokenRepository.findByToken(token)).thenReturn(Optional.of(resetToken));
+        when(tokenRepository.findByTokenHash(EmailToken.hash(token))).thenReturn(Optional.of(resetToken));
 
         assertThatCode(() -> userPasswordResetService.validateResetToken(token)).doesNotThrowAnyException();
     }
@@ -283,10 +284,10 @@ public class UserPasswordResetServiceTest {
     @Test
     void validateResetTokenShouldThrowForUsedToken() {
         String token = "used-token";
-        EmailToken resetToken = EmailToken.builder().token(token).type(TokenType.PASSWORD_RESET)
+        EmailToken resetToken = EmailToken.builder().tokenHash(token).type(TokenType.PASSWORD_RESET)
                 .expiresAt(Instant.now().plus(Duration.ofMinutes(30))).user(new User()).confirmed(true).build();
 
-        when(tokenRepository.findByToken(token)).thenReturn(Optional.of(resetToken));
+        when(tokenRepository.findByTokenHash(EmailToken.hash(token))).thenReturn(Optional.of(resetToken));
 
         assertThatThrownBy(() -> userPasswordResetService.validateResetToken(token))
                 .isInstanceOf(InvalidTokenException.class);
@@ -294,7 +295,7 @@ public class UserPasswordResetServiceTest {
 
     @Test
     void validateResetTokenShouldThrowForUnknownToken() {
-        when(tokenRepository.findByToken("unknown")).thenReturn(Optional.empty());
+        when(tokenRepository.findByTokenHash(EmailToken.hash("unknown"))).thenReturn(Optional.empty());
 
         assertThatThrownBy(() -> userPasswordResetService.validateResetToken("unknown"))
                 .isInstanceOf(InvalidTokenException.class);
@@ -308,10 +309,10 @@ public class UserPasswordResetServiceTest {
         User user = new User();
         user.setPassword("oldEncodedPassword");
 
-        EmailToken resetToken = EmailToken.builder().token(token).type(TokenType.PASSWORD_RESET)
+        EmailToken resetToken = EmailToken.builder().tokenHash(token).type(TokenType.PASSWORD_RESET)
                 .expiresAt(Instant.now().plus(Duration.ofHours(1))).user(user).confirmed(false).build();
 
-        when(tokenRepository.findByToken(token)).thenReturn(Optional.of(resetToken));
+        when(tokenRepository.findByTokenHash(EmailToken.hash(token))).thenReturn(Optional.of(resetToken));
         when(passwordEncoder.matches(newPassword, "oldEncodedPassword")).thenReturn(true);
 
         assertThatThrownBy(() -> userPasswordResetService.reset(token, newPassword))

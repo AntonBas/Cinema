@@ -11,7 +11,7 @@ import java.util.Optional;
 
 public interface EmailTokenRepository extends JpaRepository<EmailToken, String> {
 
-    Optional<EmailToken> findByToken(String token);
+    Optional<EmailToken> findByTokenHash(String tokenHash);
 
     void deleteByUserAndType(User user, TokenType type);
 

@@ -57,10 +57,10 @@ public class EmailTokenServiceTest {
         User user = createUser();
         user.setEmailVerified(false);
 
-        EmailToken emailToken = EmailToken.builder().token(TOKEN).type(TokenType.VERIFICATION).confirmed(false)
+        EmailToken emailToken = EmailToken.builder().tokenHash(TOKEN).type(TokenType.VERIFICATION).confirmed(false)
                 .expiresAt(Instant.now().plus(Duration.ofHours(1))).user(user).build();
 
-        when(tokenRepository.findByToken(TOKEN)).thenReturn(Optional.of(emailToken));
+        when(tokenRepository.findByTokenHash(EmailToken.hash(TOKEN))).thenReturn(Optional.of(emailToken));
         when(userRepository.save(user)).thenReturn(user);
 
         String result = emailTokenService.confirmEmail(TOKEN);
@@ -75,7 +75,7 @@ public class EmailTokenServiceTest {
 
     @Test
     void confirmEmail_TokenNotFound_ThrowsException() {
-        when(tokenRepository.findByToken(TOKEN)).thenReturn(Optional.empty());
+        when(tokenRepository.findByTokenHash(EmailToken.hash(TOKEN))).thenReturn(Optional.empty());
 
         assertThatThrownBy(() -> emailTokenService.confirmEmail(TOKEN)).isInstanceOf(InvalidTokenException.class);
     }
@@ -83,10 +83,10 @@ public class EmailTokenServiceTest {
     @Test
     void confirmEmail_TokenAlreadyConfirmed_ThrowsException() {
         User user = createUser();
-        EmailToken emailToken = EmailToken.builder().token(TOKEN).type(TokenType.VERIFICATION).confirmed(true)
+        EmailToken emailToken = EmailToken.builder().tokenHash(TOKEN).type(TokenType.VERIFICATION).confirmed(true)
                 .expiresAt(Instant.now().plus(Duration.ofHours(1))).user(user).build();
 
-        when(tokenRepository.findByToken(TOKEN)).thenReturn(Optional.of(emailToken));
+        when(tokenRepository.findByTokenHash(EmailToken.hash(TOKEN))).thenReturn(Optional.of(emailToken));
 
         assertThatThrownBy(() -> emailTokenService.confirmEmail(TOKEN))
                 .isInstanceOf(TokenAlreadyConfirmedException.class);
@@ -95,10 +95,10 @@ public class EmailTokenServiceTest {
     @Test
     void confirmEmail_TokenExpired_ThrowsException() {
         User user = createUser();
-        EmailToken emailToken = EmailToken.builder().token(TOKEN).type(TokenType.VERIFICATION).confirmed(false)
+        EmailToken emailToken = EmailToken.builder().tokenHash(TOKEN).type(TokenType.VERIFICATION).confirmed(false)
                 .expiresAt(Instant.now().minus(Duration.ofHours(1))).user(user).build();
 
-        when(tokenRepository.findByToken(TOKEN)).thenReturn(Optional.of(emailToken));
+        when(tokenRepository.findByTokenHash(EmailToken.hash(TOKEN))).thenReturn(Optional.of(emailToken));
 
         assertThatThrownBy(() -> emailTokenService.confirmEmail(TOKEN)).isInstanceOf(TokenExpiredException.class);
     }
@@ -106,10 +106,10 @@ public class EmailTokenServiceTest {
     @Test
     void confirmEmail_WrongTokenType_ThrowsException() {
         User user = createUser();
-        EmailToken emailToken = EmailToken.builder().token(TOKEN).type(TokenType.EMAIL_CHANGE).confirmed(false)
+        EmailToken emailToken = EmailToken.builder().tokenHash(TOKEN).type(TokenType.EMAIL_CHANGE).confirmed(false)
                 .expiresAt(Instant.now().plus(Duration.ofHours(1))).user(user).build();
 
-        when(tokenRepository.findByToken(TOKEN)).thenReturn(Optional.of(emailToken));
+        when(tokenRepository.findByTokenHash(EmailToken.hash(TOKEN))).thenReturn(Optional.of(emailToken));
 
         assertThatThrownBy(() -> emailTokenService.confirmEmail(TOKEN)).isInstanceOf(InvalidTokenException.class);
     }
@@ -117,10 +117,10 @@ public class EmailTokenServiceTest {
     @Test
     void confirmEmailChange_Success() {
         User user = createUser();
-        EmailToken emailToken = EmailToken.builder().token(TOKEN).type(TokenType.EMAIL_CHANGE).confirmed(false)
+        EmailToken emailToken = EmailToken.builder().tokenHash(TOKEN).type(TokenType.EMAIL_CHANGE).confirmed(false)
                 .expiresAt(Instant.now().plus(Duration.ofHours(1))).user(user).newEmail(NEW_EMAIL).build();
 
-        when(tokenRepository.findByToken(TOKEN)).thenReturn(Optional.of(emailToken));
+        when(tokenRepository.findByTokenHash(EmailToken.hash(TOKEN))).thenReturn(Optional.of(emailToken));
         when(userRepository.findByEmail(NEW_EMAIL)).thenReturn(Optional.empty());
         when(userRepository.save(user)).thenReturn(user);
 
@@ -135,10 +135,10 @@ public class EmailTokenServiceTest {
     @Test
     void confirmEmailChange_NewEmailAlreadyExists_ThrowsException() {
         User user = createUser();
-        EmailToken emailToken = EmailToken.builder().token(TOKEN).type(TokenType.EMAIL_CHANGE).confirmed(false)
+        EmailToken emailToken = EmailToken.builder().tokenHash(TOKEN).type(TokenType.EMAIL_CHANGE).confirmed(false)
                 .expiresAt(Instant.now().plus(Duration.ofHours(1))).user(user).newEmail(NEW_EMAIL).build();
 
-        when(tokenRepository.findByToken(TOKEN)).thenReturn(Optional.of(emailToken));
+        when(tokenRepository.findByTokenHash(EmailToken.hash(TOKEN))).thenReturn(Optional.of(emailToken));
         when(userRepository.findByEmail(NEW_EMAIL)).thenReturn(Optional.of(new User()));
 
         assertThatThrownBy(() -> emailTokenService.confirmEmailChange(TOKEN))
@@ -148,10 +148,10 @@ public class EmailTokenServiceTest {
     @Test
     void confirmEmailChange_SameEmail_ThrowsException() {
         User user = createUser();
-        EmailToken emailToken = EmailToken.builder().token(TOKEN).type(TokenType.EMAIL_CHANGE).confirmed(false)
+        EmailToken emailToken = EmailToken.builder().tokenHash(TOKEN).type(TokenType.EMAIL_CHANGE).confirmed(false)
                 .expiresAt(Instant.now().plus(Duration.ofHours(1))).user(user).newEmail(USER_EMAIL).build();
 
-        when(tokenRepository.findByToken(TOKEN)).thenReturn(Optional.of(emailToken));
+        when(tokenRepository.findByTokenHash(EmailToken.hash(TOKEN))).thenReturn(Optional.of(emailToken));
 
         assertThatThrownBy(() -> emailTokenService.confirmEmailChange(TOKEN))
                 .isInstanceOf(EmailValidationException.class);

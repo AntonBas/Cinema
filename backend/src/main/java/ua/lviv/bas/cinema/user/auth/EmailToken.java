@@ -21,7 +21,11 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.ToString;
 
+import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
 import java.time.Instant;
+import java.util.HexFormat;
 
 @Entity
 @Getter
@@ -37,8 +41,9 @@ import java.time.Instant;
 public class EmailToken {
 
     @Id
+    @Column(name = "token")
     @EqualsAndHashCode.Include
-    private String token;
+    private String tokenHash;
 
     @NotNull
     @ManyToOne(fetch = FetchType.LAZY)
@@ -67,4 +72,13 @@ public class EmailToken {
 
     @Column(name = "new_email")
     private String newEmail;
+
+    public static String hash(String rawToken) {
+        try {
+            var digest = MessageDigest.getInstance("SHA-256");
+            return HexFormat.of().formatHex(digest.digest(rawToken.getBytes(StandardCharsets.UTF_8)));
+        } catch (NoSuchAlgorithmException e) {
+            throw new IllegalStateException("SHA-256 is not available", e);
+        }
+    }
 }
