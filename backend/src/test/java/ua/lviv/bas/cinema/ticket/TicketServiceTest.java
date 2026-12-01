@@ -16,6 +16,8 @@ import ua.lviv.bas.cinema.cinema.hall.Seat;
 import ua.lviv.bas.cinema.payment.Payment;
 import ua.lviv.bas.cinema.refund.Refund;
 import ua.lviv.bas.cinema.refund.RefundCalculator;
+import ua.lviv.bas.cinema.refund.RefundRepository;
+import ua.lviv.bas.cinema.refund.RefundStatus;
 import ua.lviv.bas.cinema.cinema.hall.CinemaHall;
 import ua.lviv.bas.cinema.movie.Movie;
 import ua.lviv.bas.cinema.cinema.Session;
@@ -55,6 +57,8 @@ public class TicketServiceTest {
     private TicketMapper ticketMapper;
     @Mock
     private RefundCalculator refundCalculator;
+    @Mock
+    private RefundRepository refundRepository;
     @Mock
     private AuditService auditService;
     @Mock
@@ -167,6 +171,18 @@ public class TicketServiceTest {
                     .hasMessageContaining("refunded");
 
             verify(ticketRepository, never()).save(any());
+        }
+
+        @Test
+        void validateWhenRefundIsProcessingShouldThrowException() {
+            when(ticketRepository.findByUniqueCode(TICKET_CODE)).thenReturn(Optional.of(testTicket));
+            when(refundRepository.existsByItemsTicketIdAndStatus(1L, RefundStatus.PROCESSING)).thenReturn(true);
+
+            assertThatThrownBy(() -> ticketService.validate(TICKET_CODE))
+                    .isInstanceOf(TicketValidationException.class)
+                    .hasMessageContaining("being processed");
+
+            verify(ticketRepository, never()).updateStatusIfCurrent(any(), any(), any());
         }
 
         @Test

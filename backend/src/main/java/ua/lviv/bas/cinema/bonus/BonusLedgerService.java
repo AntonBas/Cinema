@@ -117,7 +117,7 @@ public class BonusLedgerService {
 
     @CacheEvict(value = "bonus", key = "'balance:' + #userId")
     public void spendPoints(Long userId, Integer points, Booking booking) {
-        var referenceId = "BOOKING_" + booking.getId();
+        var referenceId = spendReferenceId(booking);
         CardBalanceChange result;
         try {
             result = executeWithOptimisticLockRetry(() -> {
@@ -188,6 +188,10 @@ public class BonusLedgerService {
             result = executeWithOptimisticLockRetry(() -> {
                 if (bonusTransactionRepository.existsByReferenceId(referenceId)) {
                     log.debug("Bonus refund for reference {} already applied, skipping", referenceId);
+                    return null;
+                }
+                if (!bonusTransactionRepository.existsByReferenceId(spendReferenceId(booking))) {
+                    log.warn("No bonus spend recorded for booking {}, nothing to refund", booking.getId());
                     return null;
                 }
                 var card = getCardByUserId(booking.getUser().getId());
@@ -319,6 +323,10 @@ public class BonusLedgerService {
     private BonusCard createBonusCard(User user) {
         var card = BonusCard.builder().user(user).pointsBalance(0).welcomeBonusReceived(false).build();
         return bonusCardRepository.save(card);
+    }
+
+    private String spendReferenceId(Booking booking) {
+        return "BOOKING_" + booking.getId();
     }
 
     private BonusCard getCardByUserId(Long userId) {

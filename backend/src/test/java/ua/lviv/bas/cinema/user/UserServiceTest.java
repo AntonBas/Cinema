@@ -18,6 +18,8 @@ import ua.lviv.bas.cinema.user.exception.SameEmailException;
 import ua.lviv.bas.cinema.user.exception.SamePasswordException;
 import ua.lviv.bas.cinema.notification.EmailService;
 import ua.lviv.bas.cinema.user.auth.EmailTokenGeneratorService;
+import ua.lviv.bas.cinema.user.auth.EmailTokenRepository;
+import ua.lviv.bas.cinema.user.auth.TokenType;
 import ua.lviv.bas.cinema.user.auth.dto.UserRegistrationRequest;
 import ua.lviv.bas.cinema.user.dto.UserPasswordUpdateRequest;
 import ua.lviv.bas.cinema.user.dto.UserProfileResponse;
@@ -49,6 +51,9 @@ public class UserServiceTest {
     private UserMapper userMapper;
     @Mock
     private EmailTokenGeneratorService emailTokenGeneratorService;
+
+    @Mock
+    private EmailTokenRepository emailTokenRepository;
     @Mock
     private AuditService auditService;
     @Mock
@@ -281,6 +286,8 @@ public class UserServiceTest {
         userService.updatePassword(USER_ID, request);
 
         verify(userRepository).save(user);
+        verify(emailTokenRepository).deleteByUserAndType(user, TokenType.EMAIL_CHANGE);
+        verify(emailTokenRepository).deleteByUserAndType(user, TokenType.PASSWORD_RESET);
         verify(emailService).sendPasswordChangedNotification(EMAIL);
         assertThat(user.getPassword()).isEqualTo("newEncodedPassword");
         assertThat(user.getTokenVersion()).isEqualTo(originalTokenVersion + 1);

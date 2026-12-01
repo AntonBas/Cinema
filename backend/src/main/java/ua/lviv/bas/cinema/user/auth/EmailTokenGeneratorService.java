@@ -52,7 +52,7 @@ public class EmailTokenGeneratorService {
     }
 
     private EmailToken buildEmailToken(String token, User user, TokenType tokenType, String newEmail) {
-        EmailToken.EmailTokenBuilder builder = EmailToken.builder().token(token).user(user).type(tokenType)
+        EmailToken.EmailTokenBuilder builder = EmailToken.builder().tokenHash(EmailToken.hash(token)).user(user).type(tokenType)
                 .createdAt(Instant.now()).expiresAt(Instant.now().plus(tokenType.getValidity()));
 
         if (tokenType == TokenType.EMAIL_CHANGE) {

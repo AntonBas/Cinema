@@ -118,6 +118,7 @@ class PaymentCallbackConcurrencyTest {
         var callbackData = new LinkedHashMap<String, String>();
         callbackData.put("order_id", ORDER_ID);
         callbackData.put("status", "success");
+        callbackData.put("amount", "200.00");
         callbackData.put("payment_id", "LIQPAY_PAY_1");
         callbackData.put("transaction_id", "TXN_1");
         callbackData.put("sender_card_mask", "****1234");

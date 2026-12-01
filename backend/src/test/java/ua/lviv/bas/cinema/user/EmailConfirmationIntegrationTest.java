@@ -46,7 +46,7 @@ class EmailConfirmationIntegrationTest {
                 .password("hashed-password").userRole(UserRole.ROLE_USER).enabled(true).emailVerified(false)
                 .build());
         var token = UUID.randomUUID().toString();
-        emailTokenRepository.save(EmailToken.builder().token(token).user(user).type(TokenType.VERIFICATION)
+        emailTokenRepository.save(EmailToken.builder().tokenHash(EmailToken.hash(token)).user(user).type(TokenType.VERIFICATION)
                 .createdAt(Instant.now()).expiresAt(Instant.now().plus(Duration.ofHours(1))).build());
 
         assertTimeoutPreemptively(Duration.ofSeconds(20), () -> emailTokenService.confirmEmail(token));

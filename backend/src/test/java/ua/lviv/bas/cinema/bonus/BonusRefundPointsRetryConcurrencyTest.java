@@ -69,7 +69,8 @@ class BonusRefundPointsRetryConcurrencyTest {
     @BeforeEach
     void setUp() {
         var user = userRepository.save(buildUser("bonus.refund.retry." + UUID.randomUUID() + "@test.com"));
-        bonusCardRepository.save(BonusCard.builder().user(user).pointsBalance(0).welcomeBonusReceived(true).build());
+        var card = bonusCardRepository
+                .save(BonusCard.builder().user(user).pointsBalance(0).welcomeBonusReceived(true).build());
 
         var movie = movieRepository.save(buildMovie());
         var hallSuffix = UUID.randomUUID().toString().substring(0, 8);
@@ -81,6 +82,9 @@ class BonusRefundPointsRetryConcurrencyTest {
                 .status(BookingStatus.PENDING).totalPrice(new BigDecimal("100.00"))
                 .finalPrice(new BigDecimal("100.00")).bonusPointsUsed(BONUS_POINTS_USED)
                 .expiresAt(Instant.now().plus(Duration.ofMinutes(20))).build());
+        bonusTransactionRepository.save(BonusTransaction.builder().bonusCard(card).booking(booking)
+                .type(BonusTransactionType.BOOKING_SPEND).pointsChange(-BONUS_POINTS_USED).balanceAfter(0)
+                .referenceId("BOOKING_" + booking.getId()).build());
     }
 
     @Test

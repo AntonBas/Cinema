@@ -134,6 +134,8 @@ public class PaymentStatusServiceTest {
         Map<String, String> decodedData = new HashMap<>();
         decodedData.put("order_id", ORDER_ID);
         decodedData.put("status", "success");
+        decodedData.put("amount", "150.00");
+        testPayment.setAmount(new BigDecimal("150.00"));
 
         when(paymentGatewayService.processCallback(data, signature)).thenReturn(decodedData);
         when(paymentRepository.findByLiqpayOrderId(ORDER_ID)).thenReturn(Optional.of(testPayment));
@@ -177,6 +179,21 @@ public class PaymentStatusServiceTest {
     }
 
     @Test
+    void handleCallbackWithoutAmountShouldNotProcessSuccess() {
+        testPayment.setAmount(new BigDecimal("150.00"));
+        Map<String, String> decodedData = new HashMap<>();
+        decodedData.put("order_id", ORDER_ID);
+        decodedData.put("status", "success");
+
+        when(paymentGatewayService.processCallback("data", "sig")).thenReturn(decodedData);
+        when(paymentRepository.findByLiqpayOrderId(ORDER_ID)).thenReturn(Optional.of(testPayment));
+
+        assertThatThrownBy(() -> paymentStatusService.handleCallback("data", "sig"))
+                .isInstanceOf(PaymentProcessingException.class);
+        verify(paymentService, never()).processSuccess(any(), any());
+    }
+
+    @Test
     void handleCallbackWithCurrencyMismatchShouldNotProcessSuccess() {
         testPayment.setAmount(new BigDecimal("150.00"));
         Map<String, String> decodedData = new HashMap<>();
@@ -200,6 +217,8 @@ public class PaymentStatusServiceTest {
         Map<String, String> decodedData = new HashMap<>();
         decodedData.put("order_id", ORDER_ID);
         decodedData.put("status", "sandbox");
+        decodedData.put("amount", "150.00");
+        testPayment.setAmount(new BigDecimal("150.00"));
 
         when(paymentGatewayService.processCallback(data, signature)).thenReturn(decodedData);
         when(paymentRepository.findByLiqpayOrderId(ORDER_ID)).thenReturn(Optional.of(testPayment));

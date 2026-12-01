@@ -87,7 +87,8 @@ public class PaymentStatusService {
         }
         var amount = callbackData.get("amount");
         if (amount == null || amount.isBlank()) {
-            return;
+            log.error("LiqPay callback for payment {} has no amount", payment.getId());
+            throw new PaymentProcessingException("LiqPay callback has no amount");
         }
         try {
             if (new BigDecimal(amount).compareTo(payment.getAmount()) != 0) {
