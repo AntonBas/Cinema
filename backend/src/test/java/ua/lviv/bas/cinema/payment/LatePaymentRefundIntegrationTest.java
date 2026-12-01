@@ -196,7 +196,7 @@ class LatePaymentRefundIntegrationTest {
 
     private void stubSuccessCallback(String orderId) {
         when(paymentGatewayService.processCallback(anyString(), anyString())).thenReturn(Map.of("order_id", orderId,
-                "status", "success", "payment_id", "LIQPAY_" + orderId, "transaction_id", "TXN_" + orderId,
+                "status", "success", "amount", "200.00", "payment_id", "LIQPAY_" + orderId, "transaction_id", "TXN_" + orderId,
                 "sender_card_mask", "****1234"));
     }
 
