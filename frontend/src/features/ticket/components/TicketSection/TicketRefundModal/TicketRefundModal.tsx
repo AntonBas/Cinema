@@ -209,6 +209,10 @@ export const TicketRefundModal: React.FC<TicketRefundModalProps> = ({
                   {previewResult.refundPercentage}%)
                 </span>
                 <span className={styles.estimateNote}>
+                  The amount is recalculated when you submit and can be lower if
+                  a refund time limit passes
+                </span>
+                <span className={styles.estimateNote}>
                   {previewResult.policyName}: fee{" "}
                   {formatPrice(previewResult.feeAmount)} (
                   {previewResult.feePercentage}%)
