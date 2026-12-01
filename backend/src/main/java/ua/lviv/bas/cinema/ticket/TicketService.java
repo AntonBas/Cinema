@@ -19,6 +19,8 @@ import ua.lviv.bas.cinema.booking.Booking;
 import ua.lviv.bas.cinema.payment.Payment;
 import ua.lviv.bas.cinema.refund.Refund;
 import ua.lviv.bas.cinema.refund.RefundCalculator;
+import ua.lviv.bas.cinema.refund.RefundRepository;
+import ua.lviv.bas.cinema.refund.RefundStatus;
 import ua.lviv.bas.cinema.booking.reservation.SeatReservation;
 import ua.lviv.bas.cinema.booking.reservation.ReservationStatus;
 import ua.lviv.bas.cinema.cinema.CinemaSessionStatus;
@@ -45,6 +47,7 @@ public class TicketService {
     private final TicketSpecification ticketSpecification;
     private final TicketMapper ticketMapper;
     private final RefundCalculator refundCalculator;
+    private final RefundRepository refundRepository;
     private final QRCodeService qrCodeService;
     private final NumberGeneratorService numberGenerator;
     private final AuditService auditService;
@@ -173,6 +176,9 @@ public class TicketService {
         }
         if (ticket.getStatus() != TicketStatus.ACTIVE) {
             throw new TicketValidationException("Ticket is not active");
+        }
+        if (refundRepository.existsByItemsTicketIdAndStatus(ticket.getId(), RefundStatus.PROCESSING)) {
+            throw new TicketValidationException("A refund for this ticket is being processed");
         }
 
         var session = ticket.getBooking().getSession();
