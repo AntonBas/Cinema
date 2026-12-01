@@ -1,7 +1,5 @@
 package ua.lviv.bas.cinema.user.auth;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -21,6 +19,8 @@ import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.setup.MockMvcBuilders;
 import org.springframework.web.context.WebApplicationContext;
 import jakarta.servlet.http.Cookie;
+import tools.jackson.databind.ObjectMapper;
+import tools.jackson.databind.json.JsonMapper;
 import ua.lviv.bas.cinema.user.exception.InvalidTokenException;
 import ua.lviv.bas.cinema.config.ratelimit.InMemoryProxyManager;
 import ua.lviv.bas.cinema.config.TestcontainersConfig;
@@ -69,7 +69,7 @@ public class AuthControllerTest {
     @Autowired
     private WebApplicationContext context;
 
-    private final ObjectMapper objectMapper = new ObjectMapper();
+    private final ObjectMapper objectMapper = new JsonMapper();
 
     @Autowired
     private InMemoryProxyManager rateLimitProxyManager;
@@ -116,8 +116,6 @@ public class AuthControllerTest {
                 })
                 .defaultRequest(get("/").header("X-Requested-With", "XMLHttpRequest"))
                 .build();
-
-        objectMapper.registerModule(new JavaTimeModule());
 
         registrationRequest = new UserRegistrationRequest("anton@example.com", "Anton", "Bas",
                 LocalDate.of(2001, 8, 21), "Lviv", "+380123456789", "password123", "password123");
