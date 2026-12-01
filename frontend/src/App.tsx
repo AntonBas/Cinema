@@ -3,21 +3,24 @@ import { AppRoutes } from "@/routes/AppRoutes";
 import { AuthProvider } from "@/context/AuthProvider";
 import { NotificationProvider } from "@/context/NotificationProvider";
 import { NotificationContainer } from "@/components/ui/NotificationContainer/NotificationContainer";
+import { ErrorBoundary } from "@/components/layout/ErrorBoundary/ErrorBoundary";
 import { ScrollToTop } from "@/components/layout/ScrollToTop/ScrollToTop";
 import "@/components/ui/shared/styles/reset.css";
 import "./App.css";
 
 function App() {
   return (
-    <Router>
-      <ScrollToTop />
-      <NotificationProvider>
-        <AuthProvider>
-          <NotificationContainer />
-          <AppRoutes />
-        </AuthProvider>
-      </NotificationProvider>
-    </Router>
+    <ErrorBoundary>
+      <Router>
+        <ScrollToTop />
+        <NotificationProvider>
+          <AuthProvider>
+            <NotificationContainer />
+            <AppRoutes />
+          </AuthProvider>
+        </NotificationProvider>
+      </Router>
+    </ErrorBoundary>
   );
 }
 

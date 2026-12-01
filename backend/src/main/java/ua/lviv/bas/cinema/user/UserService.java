@@ -27,6 +27,8 @@ import ua.lviv.bas.cinema.user.exception.SameEmailException;
 import ua.lviv.bas.cinema.user.exception.SamePasswordException;
 import ua.lviv.bas.cinema.notification.EmailService;
 import ua.lviv.bas.cinema.user.auth.EmailTokenGeneratorService;
+import ua.lviv.bas.cinema.user.auth.EmailTokenRepository;
+import ua.lviv.bas.cinema.user.auth.TokenType;
 import ua.lviv.bas.cinema.user.auth.dto.UserRegistrationRequest;
 import ua.lviv.bas.cinema.user.dto.UserPasswordUpdateRequest;
 import ua.lviv.bas.cinema.user.dto.UserProfileResponse;
@@ -40,6 +42,7 @@ import ua.lviv.bas.cinema.user.dto.UserUpdateRequest;
 public class UserService {
 
     private final UserRepository userRepository;
+    private final EmailTokenRepository emailTokenRepository;
     private final PasswordEncoder passwordEncoder;
     private final UserMapper userMapper;
     private final EmailTokenGeneratorService emailTokenGeneratorService;
@@ -113,6 +116,8 @@ public class UserService {
         user.setPassword(passwordEncoder.encode(request.newPassword()));
         user.setTokenVersion(user.getTokenVersion() + 1);
         userRepository.save(user);
+        emailTokenRepository.deleteByUserAndType(user, TokenType.EMAIL_CHANGE);
+        emailTokenRepository.deleteByUserAndType(user, TokenType.PASSWORD_RESET);
         customUserDetailsService.evict(user.getEmail());
         emailService.sendPasswordChangedNotification(user.getEmail());
         log.info("Password updated for user {}", userId);

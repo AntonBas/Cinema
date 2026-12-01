@@ -87,7 +87,7 @@ public class EmailTokenService {
     }
 
     private EmailToken validateToken(String token, TokenType expectedType) {
-        var emailToken = tokenRepository.findByToken(token)
+        var emailToken = tokenRepository.findByTokenHash(EmailToken.hash(token))
                 .orElseThrow(() -> new InvalidTokenException(expectedType.name().toLowerCase()));
 
         if (emailToken.getType() != expectedType) {

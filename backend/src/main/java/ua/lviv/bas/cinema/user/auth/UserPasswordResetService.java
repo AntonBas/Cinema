@@ -82,14 +82,14 @@ public class UserPasswordResetService {
 
     @Transactional(readOnly = true)
     public void validateResetToken(String token) {
-        var resetToken = tokenRepository.findByToken(token)
+        var resetToken = tokenRepository.findByTokenHash(EmailToken.hash(token))
                 .orElseThrow(() -> new InvalidTokenException("password-reset"));
         validateToken(resetToken);
     }
 
     @Transactional
     public void reset(String token, String newPassword) {
-        var resetToken = tokenRepository.findByToken(token)
+        var resetToken = tokenRepository.findByTokenHash(EmailToken.hash(token))
                 .orElseThrow(() -> new InvalidTokenException("password-reset"));
 
         validateToken(resetToken);
@@ -103,6 +103,7 @@ public class UserPasswordResetService {
         user.setPassword(passwordEncoder.encode(newPassword));
         user.setTokenVersion(user.getTokenVersion() + 1);
         userRepository.save(user);
+        tokenRepository.deleteByUserAndType(user, TokenType.EMAIL_CHANGE);
         customUserDetailsService.evict(user.getEmail());
         emailService.sendPasswordChangedNotification(user.getEmail());
 

@@ -317,6 +317,8 @@ public class BonusLedgerServiceTest {
         Booking booking = Booking.builder().id(BOOKING_ID).bonusPointsUsed(50).user(user).build();
         BonusCard card = BonusCard.builder().id(1L).pointsBalance(100).build();
 
+        when(bonusTransactionRepository.existsByReferenceId("REFUND_BOOKING_" + BOOKING_ID)).thenReturn(false);
+        when(bonusTransactionRepository.existsByReferenceId("BOOKING_" + BOOKING_ID)).thenReturn(true);
         when(bonusCardRepository.findByUserId(USER_ID)).thenReturn(Optional.of(card));
         when(bonusCardRepository.save(any(BonusCard.class))).thenAnswer(i -> i.getArgument(0));
         when(bonusTransactionRepository.save(any(BonusTransaction.class))).thenAnswer(i -> i.getArgument(0));
@@ -326,6 +328,20 @@ public class BonusLedgerServiceTest {
         assertThat(card.getPointsBalance()).isEqualTo(150);
         verify(bonusCardRepository).save(any(BonusCard.class));
         verify(bonusTransactionRepository).save(any(BonusTransaction.class));
+    }
+
+    @Test
+    void refundPointsWithoutRecordedSpendShouldNotCreditPoints() {
+        User user = User.builder().id(USER_ID).build();
+        Booking booking = Booking.builder().id(BOOKING_ID).bonusPointsUsed(50).user(user).build();
+
+        when(bonusTransactionRepository.existsByReferenceId("REFUND_BOOKING_" + BOOKING_ID)).thenReturn(false);
+        when(bonusTransactionRepository.existsByReferenceId("BOOKING_" + BOOKING_ID)).thenReturn(false);
+
+        bonusLedgerService.refundPoints(booking);
+
+        verify(bonusCardRepository, never()).save(any());
+        verify(bonusTransactionRepository, never()).save(any());
     }
 
     @Test
