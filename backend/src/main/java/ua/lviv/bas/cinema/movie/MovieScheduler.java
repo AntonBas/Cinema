@@ -68,11 +68,11 @@ public class MovieScheduler {
             updatedCount++;
 
             switch (newStatus) {
-            case CURRENT -> currentCount++;
-            case UPCOMING -> upcomingCount++;
-            case ARCHIVED -> archivedCount++;
-            default -> {
-            }
+                case CURRENT -> currentCount++;
+                case UPCOMING -> upcomingCount++;
+                case ARCHIVED -> archivedCount++;
+                default -> {
+                }
             }
         }
 

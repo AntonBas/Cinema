@@ -11,8 +11,9 @@ public class DateTimeFormatterService {
     public static final DateTimeFormatter STANDARD_FORMATTER = DateTimeFormatter.ofPattern("dd.MM.yyyy HH:mm");
 
     public String formatStandard(LocalDateTime dateTime) {
-        if (dateTime == null)
+        if (dateTime == null) {
             return "";
+        }
         return dateTime.format(STANDARD_FORMATTER);
     }
 }

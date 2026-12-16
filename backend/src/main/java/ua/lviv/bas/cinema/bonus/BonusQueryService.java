@@ -120,10 +120,12 @@ public class BonusQueryService {
     }
 
     private int applyMinMaxLimits(int points, Integer min, Integer max) {
-        if (min != null && points < min)
+        if (min != null && points < min) {
             return min;
-        if (max != null && points > max)
+        }
+        if (max != null && points > max) {
             return max;
+        }
         return points;
     }
 

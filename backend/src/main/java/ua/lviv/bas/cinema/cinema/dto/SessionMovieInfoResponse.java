@@ -1,7 +1,5 @@
 package ua.lviv.bas.cinema.cinema.dto;
 
-import ua.lviv.bas.cinema.cinema.Session;
-
 import io.swagger.v3.oas.annotations.media.Schema;
 
 import java.math.BigDecimal;

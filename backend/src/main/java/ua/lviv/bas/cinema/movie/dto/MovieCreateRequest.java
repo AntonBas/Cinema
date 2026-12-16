@@ -14,7 +14,6 @@ import lombok.NoArgsConstructor;
 import org.hibernate.validator.constraints.URL;
 import org.springframework.web.multipart.MultipartFile;
 import ua.lviv.bas.cinema.movie.AgeRating;
-import ua.lviv.bas.cinema.movie.Movie;
 
 import java.time.LocalDate;
 import java.util.List;
