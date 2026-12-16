@@ -24,7 +24,6 @@ import ua.lviv.bas.cinema.refund.dto.RefundPolicyResponse;
 import ua.lviv.bas.cinema.refund.dto.RefundPreviewResponse;
 import ua.lviv.bas.cinema.refund.dto.RefundResponse;
 
-
 @Slf4j
 @RestController
 @RequestMapping("/api/refunds")

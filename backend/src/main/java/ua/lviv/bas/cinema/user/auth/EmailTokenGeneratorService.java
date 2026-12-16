@@ -64,16 +64,16 @@ public class EmailTokenGeneratorService {
 
     private void sendEmail(String email, String token, TokenType tokenType, String newEmail) {
         switch (tokenType) {
-        case VERIFICATION -> emailService.sendVerificationEmail(email, token, tokenType.getValidity());
-        case PASSWORD_RESET -> emailService.sendPasswordResetEmail(email, token, tokenType.getValidity());
-        case EMAIL_CHANGE -> {
-            if (newEmail != null) {
-                emailService.sendEmailChangeConfirmation(newEmail, token, tokenType.getValidity());
-            } else {
-                log.error("New email is null for EMAIL_CHANGE token type");
+            case VERIFICATION -> emailService.sendVerificationEmail(email, token, tokenType.getValidity());
+            case PASSWORD_RESET -> emailService.sendPasswordResetEmail(email, token, tokenType.getValidity());
+            case EMAIL_CHANGE -> {
+                if (newEmail != null) {
+                    emailService.sendEmailChangeConfirmation(newEmail, token, tokenType.getValidity());
+                } else {
+                    log.error("New email is null for EMAIL_CHANGE token type");
+                }
             }
-        }
-        default -> log.warn("Unknown token type: {}", tokenType);
+            default -> log.warn("Unknown token type: {}", tokenType);
         }
     }
 }

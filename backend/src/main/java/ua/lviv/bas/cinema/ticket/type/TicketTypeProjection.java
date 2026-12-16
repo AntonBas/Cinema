@@ -1,6 +1,5 @@
 package ua.lviv.bas.cinema.ticket.type;
 
-
 import java.math.BigDecimal;
 
 public interface TicketTypeProjection {

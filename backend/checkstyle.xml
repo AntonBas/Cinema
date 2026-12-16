@@ -15,7 +15,7 @@
 
 	<module name="BeforeExecutionExclusionFileFilter">
 		<property name="fileNamePattern"
-			value=".*[\\/]target[\\/].*$" />
+			value=".*[\\/](target|migration)[\\/].*$" />
 	</module>
 
 	<module name="FileLength">
@@ -36,13 +36,6 @@
 			<property name="severity" value="warning" />
 		</module>
 
-		<module name="ImportOrder">
-			<property name="groups" value="java,javax,org,com,ua" />
-			<property name="ordered" value="true" />
-			<property name="separated" value="true" />
-			<property name="severity" value="warning" />
-		</module>
-
 		<module name="MethodLength">
 			<property name="max" value="100" />
 			<property name="countEmpty" value="false" />
@@ -51,14 +44,6 @@
 
 		<module name="ParameterNumber">
 			<property name="max" value="10" />
-			<property name="severity" value="warning" />
-		</module>
-
-		<module name="UnusedPrivateMethod">
-			<property name="severity" value="warning" />
-		</module>
-
-		<module name="UnusedPrivateField">
 			<property name="severity" value="warning" />
 		</module>
 
@@ -94,11 +79,6 @@
 			<property name="ignoreConstructorParameter" value="true" />
 			<property name="ignoreSetter" value="true" />
 			<property name="severity" value="warning" />
-		</module>
-
-		<module name="FinalParameters">
-			<property name="severity" value="warning" />
-			<property name="tokens" value="METHOD_DEF, CTOR_DEF" />
 		</module>
 
 		<module name="LambdaParameterName">

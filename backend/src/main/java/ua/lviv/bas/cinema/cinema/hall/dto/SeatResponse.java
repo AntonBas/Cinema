@@ -1,7 +1,6 @@
 package ua.lviv.bas.cinema.cinema.hall.dto;
 
 import io.swagger.v3.oas.annotations.media.Schema;
-import ua.lviv.bas.cinema.cinema.hall.Seat;
 import ua.lviv.bas.cinema.cinema.hall.SeatType;
 
 @Schema(description = "Individual seat details")

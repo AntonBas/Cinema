@@ -1,7 +1,5 @@
 package ua.lviv.bas.cinema.cinema.dto;
 
-import ua.lviv.bas.cinema.cinema.Session;
-
 import io.swagger.v3.oas.annotations.media.Schema;
 
 import java.math.BigDecimal;
@@ -56,17 +54,17 @@ public record SessionScheduleResponse(
         @Schema(description = "Hall capacity", example = "150")
         Integer hallCapacity
 ) {
-    public SessionScheduleResponse withAvailableSeats(Integer availableSeats) {
+    public SessionScheduleResponse withAvailableSeats(Integer seats) {
         return new SessionScheduleResponse(
-                id, publicId, startTime, endTime, basePrice, availableSeats, movieId, movieTitle, movieSlug,
+                id, publicId, startTime, endTime, basePrice, seats, movieId, movieTitle, movieSlug,
                 moviePosterUrl, movieAgeRating, movieDuration, hallId, hallName, hallCapacity
         );
     }
 
-    public SessionScheduleResponse withMoviePosterUrl(String moviePosterUrl) {
+    public SessionScheduleResponse withMoviePosterUrl(String posterUrl) {
         return new SessionScheduleResponse(
                 id, publicId, startTime, endTime, basePrice, availableSeats, movieId, movieTitle, movieSlug,
-                moviePosterUrl, movieAgeRating, movieDuration, hallId, hallName, hallCapacity
+                posterUrl, movieAgeRating, movieDuration, hallId, hallName, hallCapacity
         );
     }
 }

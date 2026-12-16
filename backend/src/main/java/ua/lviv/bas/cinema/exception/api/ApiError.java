@@ -66,12 +66,12 @@ public class ApiError {
         globalErrors.forEach(this::addValidationError);
     }
 
-    public void addValidationError(String object, String message) {
-        addSubError(new ApiSubError.ValidationError(object, message));
+    public void addValidationError(String object, String errorMessage) {
+        addSubError(new ApiSubError.ValidationError(object, errorMessage));
     }
 
-    public void addValidationError(String object, String field, Object rejectedValue, String message) {
-        addSubError(new ApiSubError.ValidationError(object, field, rejectedValue, message));
+    public void addValidationError(String object, String field, Object rejectedValue, String errorMessage) {
+        addSubError(new ApiSubError.ValidationError(object, field, rejectedValue, errorMessage));
     }
 
     public void addValidationError(FieldError fieldError) {

@@ -52,7 +52,9 @@ public class TicketSpecification {
 
     public Specification<Ticket> hasSessionStatus(CinemaSessionStatus sessionStatus) {
         return (root, query, cb) -> {
-            if (sessionStatus == null) return null;
+            if (sessionStatus == null) {
+                return null;
+            }
             var booking = root.join("booking", JoinType.LEFT);
             var session = booking.join("session", JoinType.LEFT);
             return cb.equal(session.get("status"), sessionStatus);
@@ -81,7 +83,9 @@ public class TicketSpecification {
 
     public Specification<Ticket> hasTicketTypeId(Long ticketTypeId) {
         return (root, query, cb) -> {
-            if (ticketTypeId == null) return null;
+            if (ticketTypeId == null) {
+                return null;
+            }
             return cb.equal(root.get("ticketType").get("id"), ticketTypeId);
         };
     }

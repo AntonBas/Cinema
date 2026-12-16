@@ -1,7 +1,5 @@
 package ua.lviv.bas.cinema.movie.genre.dto;
 
-import ua.lviv.bas.cinema.movie.genre.Genre;
-
 import io.swagger.v3.oas.annotations.media.Schema;
 
 @Schema(description = "Genre details response")

@@ -97,12 +97,15 @@ public class RefundService {
         var hours = ChronoUnit.HOURS.between(CinemaTime.now(), sessionTime);
         var minutes = ChronoUnit.MINUTES.between(CinemaTime.now(), sessionTime) % 60;
 
-        if (hours > 0 && minutes > 0)
+        if (hours > 0 && minutes > 0) {
             return String.format("%d hours %d minutes", hours, minutes);
-        if (hours > 0)
+        }
+        if (hours > 0) {
             return String.format("%d hours", hours);
-        if (minutes > 0)
+        }
+        if (minutes > 0) {
             return String.format("%d minutes", minutes);
+        }
         return "Less than a minute";
     }
 

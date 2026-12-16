@@ -2,7 +2,6 @@ package ua.lviv.bas.cinema.cinema.dto;
 
 import io.swagger.v3.oas.annotations.media.Schema;
 import ua.lviv.bas.cinema.cinema.CinemaSessionStatus;
-import ua.lviv.bas.cinema.cinema.Session;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;

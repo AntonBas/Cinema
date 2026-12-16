@@ -3,7 +3,6 @@ package ua.lviv.bas.cinema.movie.dto;
 import io.swagger.v3.oas.annotations.media.Schema;
 import ua.lviv.bas.cinema.movie.genre.dto.GenreResponse;
 import ua.lviv.bas.cinema.movie.AgeRating;
-import ua.lviv.bas.cinema.movie.Movie;
 import ua.lviv.bas.cinema.movie.MovieStatus;
 import ua.lviv.bas.cinema.movie.person.dto.PersonResponse;
 
