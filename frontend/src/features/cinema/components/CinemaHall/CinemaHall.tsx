@@ -1,4 +1,4 @@
-import React, { useMemo } from "react";
+import React, { useLayoutEffect, useMemo } from "react";
 import { X } from "lucide-react";
 import { Tooltip } from "@/components/ui/Tooltip/Tooltip";
 import styles from "./CinemaHall.module.css";
@@ -71,6 +71,13 @@ export const CinemaHall: React.FC<CinemaHallProps> = ({
           Math.min(compactScale, viewportWidth / canvasSize.width),
         )
       : compactScale;
+  useLayoutEffect(() => {
+    const viewport = viewportRef.current;
+    if (viewport) {
+      viewport.scrollLeft = (viewport.scrollWidth - viewport.clientWidth) / 2;
+    }
+  }, [viewportRef, viewportWidth, scale]);
+
   const hallWidth = Math.max(
     360,
     canvasSize.width * Math.max(compactScale, MIN_TOUCH_SCALE) + 48,
