@@ -83,8 +83,8 @@ export const MovieList: React.FC<MovieListProps> = React.memo(
     return (
       <div className={styles.container}>
         <div ref={gridRef} className={styles.grid}>
-          {gridMovies.map((movie) => (
-            <MovieCard key={movie.id} movie={movie} />
+          {gridMovies.map((movie, index) => (
+            <MovieCard key={movie.id} movie={movie} eager={index < 2} />
           ))}
         </div>
 
