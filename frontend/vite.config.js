@@ -40,7 +40,7 @@ export default defineConfig(({ mode }) => {
         provider: "v8",
         include: ["src/**/*.{ts,tsx}"],
         exclude: ["src/**/*.test.{ts,tsx}", "src/test/**", "src/main.tsx"],
-        thresholds: { statements: 16, branches: 18, functions: 11, lines: 16 },
+        thresholds: { statements: 17, branches: 19, functions: 12, lines: 17 },
       },
     },
   };
