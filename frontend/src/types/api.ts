@@ -14,10 +14,3 @@ export interface ApiSubError {
   rejectedValue?: unknown;
   message?: string;
 }
-
-export interface ApiValidationError extends ApiSubError {
-  object: string;
-  field?: string;
-  rejectedValue?: unknown;
-  message: string;
-}

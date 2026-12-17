@@ -9,7 +9,7 @@ export interface AuditLogResponse {
   details: AuditLogDetail[];
 }
 
-export interface AuditLogDetail {
+interface AuditLogDetail {
   fieldName: string;
   oldValue: string | null;
   newValue: string | null;

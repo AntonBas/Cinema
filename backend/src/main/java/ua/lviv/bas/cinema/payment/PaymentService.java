@@ -282,7 +282,7 @@ public class PaymentService {
             var sessionTime = dateTimeFormatter.formatStandard(booking.getSession().getStartTime());
             var errorDescription = payment.getLiqpayErrorDescription() != null ? payment.getLiqpayErrorDescription()
                     : "Payment error";
-            var bookingNumber = numberGenerator.generateBookingNumber(booking);
+            var bookingNumber = numberGenerator.generateBookingNumber(booking.getId(), booking.getCreatedDate());
 
             emailService.sendPaymentFailedEmail(booking.getUser().getEmail(), bookingNumber,
                     booking.getSession().getMovie().getTitle(), sessionTime, errorDescription);

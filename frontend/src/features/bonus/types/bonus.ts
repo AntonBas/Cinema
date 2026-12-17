@@ -8,10 +8,6 @@ export type BonusTransactionType =
   | "BOOKING_CANCEL"
   | "ACCRUAL_REVERSAL";
 
-export interface UseBonusPointsRequest {
-  pointsToUse: number;
-}
-
 export type BonusRuleField =
   | "points"
   | "moneyRatio"

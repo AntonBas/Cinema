@@ -86,7 +86,7 @@ public class LatePaymentRefundService {
         var booking = payment.getBooking();
         emailService.sendSafely("send late payment refund email", booking.getId(),
                 () -> emailService.sendLatePaymentRefundEmail(booking.getUser().getEmail(),
-                        numberGenerator.generateBookingNumber(booking), booking.getSession().getMovie().getTitle(),
+                        numberGenerator.generateBookingNumber(booking.getId(), booking.getCreatedDate()), booking.getSession().getMovie().getTitle(),
                         dateTimeFormatter.formatStandard(booking.getSession().getStartTime()), payment.getAmount()));
     }
 

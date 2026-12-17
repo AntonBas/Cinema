@@ -183,6 +183,8 @@ export const MovieRail: React.FC<MovieRailProps> = ({
             {Array.from({ length: maxIndex + 1 }).map((_, idx) => (
               <button
                 key={idx}
+                type="button"
+                aria-label={`Go to slide ${idx + 1}`}
                 className={`${styles.dot} ${currentIndex === idx ? styles.dotActive : ""}`}
                 onClick={() => setCurrentIndex(idx)}
               />

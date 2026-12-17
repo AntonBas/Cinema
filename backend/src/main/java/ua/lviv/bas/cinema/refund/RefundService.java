@@ -141,7 +141,7 @@ public class RefundService {
     }
 
     private RefundResponse buildResponse(Refund refund) {
-        return refundMapper.toResponse(refund, numberGenerator.generateRefundNumber(refund),
+        return refundMapper.toResponse(refund, numberGenerator.generateRefundNumber(refund.getId(), refund.getCreatedDate()),
                 statusMessage(refund.getStatus()),
                 refund.getStatus() == RefundStatus.REJECTED ? null : refundPolicyConfig.getProcessingTime());
     }

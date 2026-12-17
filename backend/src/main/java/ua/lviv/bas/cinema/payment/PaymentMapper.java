@@ -11,7 +11,7 @@ import ua.lviv.bas.cinema.payment.dto.PaymentResponse;
 public interface PaymentMapper {
 
     @Mapping(target = "bookingNumber",
-            expression = "java(NumberGeneratorService.generateBookingNumberStatic(payment.getBooking()))")
+            expression = "java(NumberGeneratorService.generateBookingNumberStatic(payment.getBooking().getId(), payment.getBooking().getCreatedDate()))")
     @Mapping(target = "movieTitle", source = "booking.session.movie.title")
     @Mapping(target = "sessionTime", source = "booking.session.startTime")
     @Mapping(target = "hallName", source = "booking.session.hall.name")

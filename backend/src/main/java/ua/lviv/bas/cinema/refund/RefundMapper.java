@@ -33,12 +33,12 @@ public interface RefundMapper {
     @Mapping(target = "processedAt", ignore = true)
     RefundResponse toResponse(Refund refund, String refundNumber, String message, String estimatedRefundTime);
 
-    @Mapping(target = "refundNumber", expression = "java(NumberGeneratorService.generateRefundNumberStatic(refund))")
+    @Mapping(target = "refundNumber", expression = "java(NumberGeneratorService.generateRefundNumberStatic(refund.getId(), refund.getCreatedDate()))")
     @Mapping(target = "userId", source = "user.id")
     @Mapping(target = "userEmail", source = "user.email")
     @Mapping(target = "bookingId", source = "payment.booking.id")
     @Mapping(target = "bookingNumber",
-            expression = "java(NumberGeneratorService.generateBookingNumberStatic(refund.getPayment().getBooking()))")
+            expression = "java(NumberGeneratorService.generateBookingNumberStatic(refund.getPayment().getBooking().getId(), refund.getPayment().getBooking().getCreatedDate()))")
     @Mapping(target = "movieTitle", source = "payment.booking.session.movie.title")
     @Mapping(target = "sessionTime", source = "payment.booking.session.startTime")
     @Mapping(target = "ticketCode", source = "ticket.uniqueCode")

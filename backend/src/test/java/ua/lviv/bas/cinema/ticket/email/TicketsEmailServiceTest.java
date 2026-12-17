@@ -93,7 +93,7 @@ class TicketsEmailServiceTest {
         lenient().when(ticketService.generateQR(ticket)).thenReturn(new byte[]{1});
         lenient().when(seatInfoFormatter.format(1, 1)).thenReturn("Row 1, Seat 1");
         lenient().when(dateTimeFormatter.formatStandard(any(LocalDateTime.class))).thenReturn("2024-01-01 14:00");
-        lenient().when(numberGenerator.generateBookingNumber(booking)).thenReturn("BK-2024-00001");
+        lenient().when(numberGenerator.generateBookingNumber(booking.getId(), booking.getCreatedDate())).thenReturn("BK-2024-00001");
     }
 
     @Test

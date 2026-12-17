@@ -1,7 +1,5 @@
 import { SeatType } from "@/features/cinema/types/seat";
 
-export type ReservationStatus = "PENDING" | "CONFIRMED" | "EXPIRED";
-
 export interface SeatReservationResponse {
   sessionId: number;
   movieTitle: string;
@@ -34,9 +32,3 @@ export interface TicketPriceInfo {
   requiresDocument: boolean;
   documentType?: string;
 }
-
-export const ReservationStatusDisplay: Record<ReservationStatus, string> = {
-  PENDING: "Pending",
-  CONFIRMED: "Confirmed",
-  EXPIRED: "Expired",
-};

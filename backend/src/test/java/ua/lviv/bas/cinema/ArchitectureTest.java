@@ -10,8 +10,6 @@ import com.tngtech.archunit.junit.AnalyzeClasses;
 import com.tngtech.archunit.junit.ArchTest;
 import com.tngtech.archunit.lang.ArchRule;
 
-import ua.lviv.bas.cinema.common.NumberGeneratorService;
-
 @AnalyzeClasses(packages = "ua.lviv.bas.cinema", importOptions = ImportOption.DoNotIncludeTests.class)
 class ArchitectureTest {
 
@@ -41,6 +39,5 @@ class ArchitectureTest {
     @ArchTest
     static final ArchRule commonHelpersDoNotDependOnDomains = noClasses()
             .that().resideInAPackage("..cinema.common..")
-            .and().doNotBelongToAnyOf(NumberGeneratorService.class)
             .should().dependOnClassesThat().resideInAnyPackage(DOMAIN_PACKAGES);
 }

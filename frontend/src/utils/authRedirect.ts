@@ -20,7 +20,7 @@ const isAuthPage = (path: string): boolean =>
       path.startsWith(`${page}/`),
   );
 
-export const getSafeRedirect = (target: string | null | undefined): string => {
+const getSafeRedirect = (target: string | null | undefined): string => {
   if (
     !target ||
     !target.startsWith("/") ||
