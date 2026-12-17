@@ -15,14 +15,6 @@ export interface SessionRequest {
   hallId: number;
 }
 
-export interface SessionFilterRequest {
-  status?: CinemaSessionStatus;
-  dateFrom?: string;
-  dateTo?: string;
-  hallId?: number;
-  movieTitle?: string;
-}
-
 export interface SessionResponse {
   id: number;
   startTime: string;

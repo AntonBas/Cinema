@@ -13,13 +13,13 @@ export interface PageResponse<T> {
   sort?: SortInfo[];
 }
 
-export interface SortInfo {
+interface SortInfo {
   property: string;
   direction: string;
   ascending: boolean;
 }
 
-export type SearchParamValue =
+type SearchParamValue =
   string | number | boolean | string[] | number[] | undefined | null;
 
 export interface SearchParams {

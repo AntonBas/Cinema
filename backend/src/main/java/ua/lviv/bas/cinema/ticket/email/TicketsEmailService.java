@@ -75,7 +75,7 @@ public class TicketsEmailService {
                 .toList();
         var bonusPointsUsed = booking.getBonusPointsUsed() == null ? 0 : booking.getBonusPointsUsed();
 
-        return new TicketsEmail(booking.getUser().getEmail(), numberGenerator.generateBookingNumber(booking),
+        return new TicketsEmail(booking.getUser().getEmail(), numberGenerator.generateBookingNumber(booking.getId(), booking.getCreatedDate()),
                 session.getMovie().getTitle(), dateTimeFormatter.formatStandard(session.getStartTime()),
                 session.getHall().getName(), extractSeatsInfo(booking), booking.getTotalPrice(), bonusPointsUsed,
                 booking.getBonusDiscountAmount(), booking.getPayment().getAmount(), ticketCodes, qrCodes);

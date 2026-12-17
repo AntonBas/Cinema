@@ -23,7 +23,7 @@ class RefundConfirmationEmailSender {
             var session = booking.getSession();
             var seat = ticket.getSeatReservation().getSeat();
 
-            emailService.sendRefundEmail(refund.getUser().getEmail(), numberGenerator.generateBookingNumber(booking),
+            emailService.sendRefundEmail(refund.getUser().getEmail(), numberGenerator.generateBookingNumber(booking.getId(), booking.getCreatedDate()),
                     session.getMovie().getTitle(), dateTimeFormatter.formatStandard(session.getStartTime()),
                     session.getHall().getName(), refund.getTotalAmount(),
                     seatInfoFormatter.format(seat.getRow(), seat.getNumber()), refund.getReason(),

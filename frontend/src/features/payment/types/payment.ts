@@ -13,11 +13,6 @@ export interface PaymentCreateRequest {
   bookingId: string;
 }
 
-export interface LiqPayCallbackRequest {
-  data: string;
-  signature: string;
-}
-
 export interface PaymentLiqPayDataResponse {
   data: string;
   signature: string;

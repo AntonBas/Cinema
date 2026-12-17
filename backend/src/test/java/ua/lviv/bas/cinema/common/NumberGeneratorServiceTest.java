@@ -29,7 +29,7 @@ public class NumberGeneratorServiceTest {
         when(booking.getCreatedDate()).thenReturn(Instant.parse("2024-01-15T14:30:00Z"));
         when(booking.getId()).thenReturn(12345L);
 
-        String result = numberGeneratorService.generateBookingNumber(booking);
+        String result = numberGeneratorService.generateBookingNumber(booking.getId(), booking.getCreatedDate());
 
         assertThat(result).isEqualTo("BK-2024-12345");
     }
@@ -38,7 +38,7 @@ public class NumberGeneratorServiceTest {
     void generateBookingNumber_WhenIdIsNull_ShouldThrowException() {
         when(booking.getId()).thenReturn(null);
 
-        assertThatThrownBy(() -> numberGeneratorService.generateBookingNumber(booking))
+        assertThatThrownBy(() -> numberGeneratorService.generateBookingNumber(booking.getId(), booking.getCreatedDate()))
                 .isInstanceOf(IllegalStateException.class).hasMessageContaining("Booking ID is required");
     }
 
@@ -47,7 +47,7 @@ public class NumberGeneratorServiceTest {
         when(booking.getId()).thenReturn(12345L);
         when(booking.getCreatedDate()).thenReturn(null);
 
-        assertThatThrownBy(() -> numberGeneratorService.generateBookingNumber(booking))
+        assertThatThrownBy(() -> numberGeneratorService.generateBookingNumber(booking.getId(), booking.getCreatedDate()))
                 .isInstanceOf(IllegalStateException.class).hasMessageContaining("Booking createdDate is required");
     }
 
@@ -67,7 +67,7 @@ public class NumberGeneratorServiceTest {
     @Test
     void generateRefundNumber_ShouldStartWithRF() {
         when(refund.getId()).thenReturn(98765L);
-        String result = numberGeneratorService.generateRefundNumber(refund);
+        String result = numberGeneratorService.generateRefundNumber(refund.getId(), refund.getCreatedDate());
         assertThat(result).startsWith("RF-");
         assertThat(result).contains(String.valueOf(CinemaTime.now().getYear()));
     }
@@ -76,7 +76,7 @@ public class NumberGeneratorServiceTest {
     void generateRefundNumber_WhenIdIsNull_ShouldThrowException() {
         when(refund.getId()).thenReturn(null);
 
-        assertThatThrownBy(() -> numberGeneratorService.generateRefundNumber(refund))
+        assertThatThrownBy(() -> numberGeneratorService.generateRefundNumber(refund.getId(), refund.getCreatedDate()))
                 .isInstanceOf(IllegalStateException.class).hasMessageContaining("Refund ID is required");
     }
 }

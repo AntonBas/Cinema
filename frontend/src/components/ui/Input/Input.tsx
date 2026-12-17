@@ -2,9 +2,9 @@ import React, { useId, useCallback } from "react";
 import styles from "./Input.module.css";
 import clsx from "clsx";
 
-export type InputType =
+type InputType =
   "text" | "email" | "password" | "number" | "date" | "datetime-local" | "url";
-export type InputSize = "small" | "medium" | "large";
+type InputSize = "small" | "medium" | "large";
 
 export interface InputProps {
   type?: InputType;

@@ -10,7 +10,7 @@ import {
 import styles from "./Notification.module.css";
 import clsx from "clsx";
 
-export type NotificationType = "success" | "error" | "warning" | "info";
+type NotificationType = "success" | "error" | "warning" | "info";
 
 export interface NotificationProps {
   id: string;

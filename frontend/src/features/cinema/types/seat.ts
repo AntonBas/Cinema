@@ -4,7 +4,7 @@ export enum SeatType {
   COUPLE = "COUPLE",
 }
 
-export interface SeatResponse {
+interface SeatResponse {
   id: number;
   row: number;
   number: number;
