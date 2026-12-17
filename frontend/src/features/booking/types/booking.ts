@@ -10,7 +10,7 @@ export interface BookingCreateRequest {
   bonusPointsToUse?: number;
 }
 
-export interface SeatSelectionRequest {
+interface SeatSelectionRequest {
   seatId: number;
   ticketTypeId: number;
 }
@@ -34,19 +34,13 @@ export interface BookingResponse {
   seatReservations: SeatReservationInfo[];
 }
 
-export interface SeatReservationInfo {
+interface SeatReservationInfo {
   id: number;
   seatId: number;
   row: number;
   seatNumber: number;
   ticketTypeName: string;
   seatPrice: string;
-}
-
-export interface BookingTempHoldResponse {
-  bookingId: number;
-  expiresAt: string;
-  remainingSeconds: number;
 }
 
 export const BookingStatusDisplay: Record<BookingStatus, string> = {
@@ -72,7 +66,7 @@ export interface AdminBookingListResponse {
   paymentStatus?: PaymentStatus;
 }
 
-export interface AdminBookingTicketInfo {
+interface AdminBookingTicketInfo {
   id: number;
   ticketCode: string;
   status: TicketStatus;
@@ -82,7 +76,7 @@ export interface AdminBookingTicketInfo {
   price: string;
 }
 
-export interface AdminBookingPaymentInfo {
+interface AdminBookingPaymentInfo {
   id: number;
   status: PaymentStatus;
   amount: string;

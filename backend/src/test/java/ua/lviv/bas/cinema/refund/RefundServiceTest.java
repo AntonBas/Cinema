@@ -202,7 +202,7 @@ public class RefundServiceTest {
         when(refundTransactionExecutor.createProcessingRefund(TICKET_ID, USER_ID, "Test reason"))
                 .thenReturn(defaultContext());
         when(refundTransactionExecutor.applySuccess(REFUND_ID, TICKET_ID)).thenReturn(testRefund);
-        when(numberGenerator.generateRefundNumber(testRefund)).thenReturn("RF-2024-00001");
+        when(numberGenerator.generateRefundNumber(testRefund.getId(), testRefund.getCreatedDate())).thenReturn("RF-2024-00001");
 
         RefundResponse mockResponse = new RefundResponse(1L, "RF-2024-00001", "PROCESSED", REFUND_AMOUNT,
                 BONUS_POINTS_TO_REFUND, "Test reason", "System", Instant.now(), Instant.now(), 1L, "CARD",

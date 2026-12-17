@@ -2,7 +2,7 @@ import React from "react";
 import clsx from "clsx";
 import styles from "./PageContainer.module.css";
 
-export type PageContainerSize = "narrow" | "default" | "wide";
+type PageContainerSize = "narrow" | "default" | "wide";
 
 export interface PageContainerProps {
   children: React.ReactNode;

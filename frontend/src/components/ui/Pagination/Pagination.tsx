@@ -1,9 +1,9 @@
 import React from "react";
 import styles from "./Pagination.module.css";
 
-export type PaginationVariant = "pages" | "load-more";
+type PaginationVariant = "pages" | "load-more";
 
-export interface PaginationProps {
+interface PaginationProps {
   currentPage: number;
   totalPages: number;
   totalElements: number;

@@ -4,7 +4,7 @@ import { useLockBodyScroll } from "@/hooks/common/useLockBodyScroll";
 import styles from "./Modal.module.css";
 import clsx from "clsx";
 
-export type ModalSize = "small" | "medium" | "large" | "fullscreen";
+type ModalSize = "small" | "medium" | "large" | "fullscreen";
 
 export interface ModalProps {
   isOpen: boolean;

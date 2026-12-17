@@ -4,7 +4,7 @@ import type {
   BonusTransactionType,
 } from "@/features/bonus/types/bonus";
 
-export const BONUS_RULE_FIELD_ORDER: BonusRuleField[] = [
+const BONUS_RULE_FIELD_ORDER: BonusRuleField[] = [
   "points",
   "moneyRatio",
   "minPointsPerTransaction",

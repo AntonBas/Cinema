@@ -3,7 +3,7 @@ import { Tooltip } from "@/components/ui/Tooltip/Tooltip";
 import styles from "./ActionIconButton.module.css";
 import clsx from "clsx";
 
-export type ActionIconVariant =
+type ActionIconVariant =
   "primary" | "success" | "error" | "warning" | "secondary";
 
 export interface ActionIconButtonProps extends Omit<

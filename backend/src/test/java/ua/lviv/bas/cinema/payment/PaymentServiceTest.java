@@ -391,7 +391,7 @@ public class PaymentServiceTest {
         callbackData.put("err_description", "Insufficient funds");
 
         when(dateTimeFormatter.formatStandard(any(LocalDateTime.class))).thenReturn("2024-01-01 14:00");
-        when(numberGenerator.generateBookingNumber(testBooking)).thenReturn("BK-2024-00001");
+        when(numberGenerator.generateBookingNumber(testBooking.getId(), testBooking.getCreatedDate())).thenReturn("BK-2024-00001");
         when(paymentRepository.updateStatusIfCurrentIn(eq(PAYMENT_ID), anyList(), eq(PaymentStatus.FAILED)))
                 .thenReturn(1);
         when(paymentRepository.findById(PAYMENT_ID)).thenReturn(Optional.of(testPayment));

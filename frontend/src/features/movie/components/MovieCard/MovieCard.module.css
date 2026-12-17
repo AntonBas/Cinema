@@ -84,11 +84,11 @@
 }
 
 .ageBadgeGreen {
-  background: var(--color-success);
+  background: color-mix(in srgb, var(--color-success) 65%, black);
 }
 
 .ageBadgeBlue {
-  background: var(--color-info);
+  background: color-mix(in srgb, var(--color-info) 65%, black);
 }
 
 .ageBadgeYellow {
@@ -98,11 +98,11 @@
 
 .ageBadgeOrange {
   background: var(--color-age-badge-orange);
-  color: white;
+  color: black;
 }
 
 .ageBadgeRed {
-  background: var(--color-error);
+  background: color-mix(in srgb, var(--color-error) 65%, black);
 }
 
 .overlay {

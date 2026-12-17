@@ -16,7 +16,7 @@ import ua.lviv.bas.cinema.ticket.Ticket;
         NumberGeneratorService.class })
 public interface BookingMapper {
 
-    @Mapping(target = "bookingNumber", expression = "java(NumberGeneratorService.generateBookingNumberStatic(booking))")
+    @Mapping(target = "bookingNumber", expression = "java(NumberGeneratorService.generateBookingNumberStatic(booking.getId(), booking.getCreatedDate()))")
     @Mapping(target = "sessionId", source = "session.id")
     @Mapping(target = "sessionPublicId", source = "session.publicId")
     @Mapping(target = "sessionTime", source = "session.startTime")
@@ -32,7 +32,7 @@ public interface BookingMapper {
     @Mapping(target = "ticketTypeName", source = "ticketType.displayName")
     BookingResponse.SeatReservationInfo toSeatReservationInfo(SeatReservation seatReservation);
 
-    @Mapping(target = "bookingNumber", expression = "java(NumberGeneratorService.generateBookingNumberStatic(booking))")
+    @Mapping(target = "bookingNumber", expression = "java(NumberGeneratorService.generateBookingNumberStatic(booking.getId(), booking.getCreatedDate()))")
     @Mapping(target = "userId", source = "user.id")
     @Mapping(target = "userEmail", source = "user.email")
     @Mapping(target = "movieTitle", source = "session.movie.title")
@@ -41,7 +41,7 @@ public interface BookingMapper {
     @Mapping(target = "paymentStatus", source = "payment.status")
     AdminBookingListResponse toAdminListResponse(Booking booking);
 
-    @Mapping(target = "bookingNumber", expression = "java(NumberGeneratorService.generateBookingNumberStatic(booking))")
+    @Mapping(target = "bookingNumber", expression = "java(NumberGeneratorService.generateBookingNumberStatic(booking.getId(), booking.getCreatedDate()))")
     @Mapping(target = "userId", source = "user.id")
     @Mapping(target = "userEmail", source = "user.email")
     @Mapping(target = "userFirstName", source = "user.firstName")

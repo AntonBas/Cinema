@@ -1,8 +1,5 @@
 export type RefundStatus = "PROCESSING" | "REJECTED" | "PROCESSED";
-export type RefundItemStatus =
-  "PENDING" | "APPROVED" | "REJECTED" | "PROCESSED" | "CANCELLED";
-
-export interface RefundPolicyRule {
+interface RefundPolicyRule {
   name: string;
   description: string;
   percentage: number;
@@ -59,6 +56,7 @@ export interface RefundResponse {
   reason?: string;
   processedBy?: string;
   processedAt?: string;
+  createdAt: string;
   paymentId: number;
   paymentMethod: string;
   items: RefundItemResponse[];
@@ -66,7 +64,7 @@ export interface RefundResponse {
   estimatedRefundTime: string;
 }
 
-export interface RefundItemResponse {
+interface RefundItemResponse {
   id: number;
   ticketId: number;
   ticketCode: string;
@@ -88,14 +86,6 @@ export const RefundReasonDisplay: Record<string, string> = {
   double_booking: "Accidental double booking",
   schedule_conflict: "Schedule conflict",
   other: "Other reason",
-};
-
-export const RefundItemStatusDisplay: Record<string, string> = {
-  PENDING: "Pending",
-  APPROVED: "Approved",
-  REJECTED: "Rejected",
-  PROCESSED: "Processed",
-  CANCELLED: "Cancelled",
 };
 
 export interface AdminRefundListResponse {
