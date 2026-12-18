@@ -1,4 +1,6 @@
 import { BrowserRouter as Router } from "react-router-dom";
+import { Suspense } from "react";
+import { LoadingSpinner } from "@/components/ui/LoadingSpinner/LoadingSpinner";
 import { AppRoutes } from "@/routes/AppRoutes";
 import { AuthProvider } from "@/context/AuthProvider";
 import { NotificationProvider } from "@/context/NotificationProvider";
@@ -16,7 +18,9 @@ function App() {
         <NotificationProvider>
           <AuthProvider>
             <NotificationContainer />
-            <AppRoutes />
+            <Suspense fallback={<LoadingSpinner />}>
+              <AppRoutes />
+            </Suspense>
           </AuthProvider>
         </NotificationProvider>
       </Router>

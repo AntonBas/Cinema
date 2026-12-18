@@ -7,33 +7,109 @@ import { AdminIndexRedirect } from "./AdminIndexRedirect";
 import { LoadingSpinner } from "@/components/ui/LoadingSpinner/LoadingSpinner";
 
 import { LoginPage } from "@/features/auth/pages/LoginPage/LoginPage";
-import { RegisterPage } from "@/features/auth/pages/RegisterPage/RegisterPage";
-import { ForgotPasswordPage } from "@/features/auth/pages/ForgotPasswordPage/ForgotPasswordPage";
-import { ResetPasswordPage } from "@/features/auth/pages/ResetPasswordPage/ResetPasswordPage";
-import { EmailVerificationPage } from "@/features/auth/pages/EmailVerificationPage/EmailVerificationPage";
-import { CheckEmailPage } from "@/features/auth/pages/CheckEmailPage/CheckEmailPage";
-import { ConfirmEmailChangePage } from "@/features/auth/pages/ConfirmEmailChangePage/ConfirmEmailChangePage";
 import { OAuth2Redirect } from "@/features/auth/components/OAuth2Redirect/OAuth2Redirect";
 
 import { HomePage } from "@/pages/home/HomePage";
-import { ProfilePage } from "@/features/user/pages/ProfilePage/ProfilePage";
-import { SecurityPage } from "@/features/user/pages/SecurityPage/SecurityPage";
-import { BonusPage } from "@/features/bonus/pages/BonusPage/BonusPage";
-import { TicketsPage } from "@/features/ticket/pages/TicketsPage/TicketsPage";
-import { RefundPolicyPage } from "@/features/refund/pages/RefundPolicyPage/RefundPolicyPage";
-import { PrivacyPolicyPage } from "@/pages/PrivacyPolicyPage/PrivacyPolicyPage";
 import { NotFoundPage } from "@/pages/NotFoundPage/NotFoundPage";
 
 import { MoviesLayout } from "@/features/movie/pages/MoviesLayout/MoviesLayout";
 import { CurrentMoviesPage } from "@/features/movie/pages/CurrentMoviesPage/CurrentMoviesPage";
-import { UpcomingMoviesPage } from "@/features/movie/pages/UpcomingMoviesPage/UpcomingMoviesPage";
-import { MovieDetailPage } from "@/features/movie/pages/MovieDetailPage/MovieDetailPage";
 
-import { SessionsPage } from "@/features/cinema/pages/SessionsPage";
-import { BookingPage } from "@/features/booking/pages/BookingPage/BookingPage";
-import { BookingSummaryPage } from "@/features/booking/pages/BookingSummaryPage/BookingSummaryPage";
-import { PaymentPage } from "@/features/booking/pages/PaymentPage/PaymentPage";
-import { SuccessPage } from "@/features/booking/pages/SuccessPage/SuccessPage";
+const RegisterPage = lazy(() =>
+  import("@/features/auth/pages/RegisterPage/RegisterPage").then((m) => ({
+    default: m.RegisterPage,
+  })),
+);
+const ForgotPasswordPage = lazy(() =>
+  import("@/features/auth/pages/ForgotPasswordPage/ForgotPasswordPage").then(
+    (m) => ({ default: m.ForgotPasswordPage }),
+  ),
+);
+const ResetPasswordPage = lazy(() =>
+  import("@/features/auth/pages/ResetPasswordPage/ResetPasswordPage").then(
+    (m) => ({ default: m.ResetPasswordPage }),
+  ),
+);
+const EmailVerificationPage = lazy(() =>
+  import("@/features/auth/pages/EmailVerificationPage/EmailVerificationPage").then(
+    (m) => ({ default: m.EmailVerificationPage }),
+  ),
+);
+const CheckEmailPage = lazy(() =>
+  import("@/features/auth/pages/CheckEmailPage/CheckEmailPage").then((m) => ({
+    default: m.CheckEmailPage,
+  })),
+);
+const ConfirmEmailChangePage = lazy(() =>
+  import("@/features/auth/pages/ConfirmEmailChangePage/ConfirmEmailChangePage").then(
+    (m) => ({ default: m.ConfirmEmailChangePage }),
+  ),
+);
+const ProfilePage = lazy(() =>
+  import("@/features/user/pages/ProfilePage/ProfilePage").then((m) => ({
+    default: m.ProfilePage,
+  })),
+);
+const SecurityPage = lazy(() =>
+  import("@/features/user/pages/SecurityPage/SecurityPage").then((m) => ({
+    default: m.SecurityPage,
+  })),
+);
+const BonusPage = lazy(() =>
+  import("@/features/bonus/pages/BonusPage/BonusPage").then((m) => ({
+    default: m.BonusPage,
+  })),
+);
+const TicketsPage = lazy(() =>
+  import("@/features/ticket/pages/TicketsPage/TicketsPage").then((m) => ({
+    default: m.TicketsPage,
+  })),
+);
+const RefundPolicyPage = lazy(() =>
+  import("@/features/refund/pages/RefundPolicyPage/RefundPolicyPage").then(
+    (m) => ({ default: m.RefundPolicyPage }),
+  ),
+);
+const PrivacyPolicyPage = lazy(() =>
+  import("@/pages/PrivacyPolicyPage/PrivacyPolicyPage").then((m) => ({
+    default: m.PrivacyPolicyPage,
+  })),
+);
+const UpcomingMoviesPage = lazy(() =>
+  import("@/features/movie/pages/UpcomingMoviesPage/UpcomingMoviesPage").then(
+    (m) => ({ default: m.UpcomingMoviesPage }),
+  ),
+);
+const MovieDetailPage = lazy(() =>
+  import("@/features/movie/pages/MovieDetailPage/MovieDetailPage").then(
+    (m) => ({ default: m.MovieDetailPage }),
+  ),
+);
+const SessionsPage = lazy(() =>
+  import("@/features/cinema/pages/SessionsPage").then((m) => ({
+    default: m.SessionsPage,
+  })),
+);
+const BookingPage = lazy(() =>
+  import("@/features/booking/pages/BookingPage/BookingPage").then((m) => ({
+    default: m.BookingPage,
+  })),
+);
+const BookingSummaryPage = lazy(() =>
+  import("@/features/booking/pages/BookingSummaryPage/BookingSummaryPage").then(
+    (m) => ({ default: m.BookingSummaryPage }),
+  ),
+);
+const PaymentPage = lazy(() =>
+  import("@/features/booking/pages/PaymentPage/PaymentPage").then((m) => ({
+    default: m.PaymentPage,
+  })),
+);
+const SuccessPage = lazy(() =>
+  import("@/features/booking/pages/SuccessPage/SuccessPage").then((m) => ({
+    default: m.SuccessPage,
+  })),
+);
 
 const AdminLayout = lazy(() =>
   import("@/components/admin/AdminLayout/AdminLayout").then((m) => ({
