@@ -31,7 +31,7 @@ const user: AdminUserListResponse = {
   email: "anna@example.com",
   firstName: "Anna",
   lastName: "Koval",
-  userRole: "USER",
+  userRole: "ROLE_USER",
   enabled: true,
   verificationStatus: "NOT_VERIFIED",
   verifiedAt: null,
